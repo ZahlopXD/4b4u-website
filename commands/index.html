@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b0a">
+<meta name="theme-color" content="#080d18">
 
 <title>Commands — 4b4u</title>
 <meta name="description" content="Find all available commands for the 4b4u Minecraft anarchy server.">
@@ -15,12 +15,13 @@
 
 <style>
 :root {
-    --bg: #090b0a;
-    --surface: #101310;
-    --border: #252c26;
-    --green: #9be564;
-    --white: #f4f6f2;
-    --muted: #929b91;
+    --bg: #080d18;
+    --surface: #101827;
+    --border: #24334b;
+    --blue: #2675f5;
+    --blue-light: #65a0ff;
+    --white: #ffffff;
+    --muted: #929fb3;
     --max: 1160px;
 }
 
@@ -64,7 +65,7 @@ input {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(9, 11, 10, .95);
+    background: rgba(8,13,24,.95);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
 }
@@ -86,8 +87,12 @@ input {
     letter-spacing: -1.5px;
 }
 
-.logo span {
-    color: var(--green);
+.logo-blue {
+    color: var(--blue);
+}
+
+.logo-white {
+    color: white;
 }
 
 .nav-links {
@@ -97,7 +102,7 @@ input {
 }
 
 .nav-links a {
-    color: #a6ada5;
+    color: #a6b1c2;
     font-size: 12px;
     font-weight: 700;
     transition: .2s;
@@ -106,19 +111,19 @@ input {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: var(--green);
+    color: var(--blue-light);
 }
 
 .nav-links .nav-cta {
-    background: var(--green);
-    color: #10160d;
+    background: var(--blue);
+    color: white;
     padding: 11px 18px;
     border-radius: 7px;
 }
 
 .nav-links .nav-cta:hover {
-    background: #b4f18b;
-    color: #10160d;
+    background: #4389ff;
+    color: white;
 }
 
 /* DISCORD */
@@ -141,7 +146,6 @@ input {
 
 .discord-btn:hover {
     background: #4752c4;
-    border-color: #4752c4;
     transform: translateY(-2px);
 }
 
@@ -157,8 +161,8 @@ input {
     overflow: hidden;
     padding: 100px 25px 85px;
     background:
-        radial-gradient(ellipse at 80% 40%, rgba(100,175,65,.15), transparent 45%),
-        linear-gradient(120deg, #0b100c, #111a11 55%, #101710);
+        radial-gradient(ellipse at 80% 40%, rgba(38,117,245,.23), transparent 45%),
+        linear-gradient(120deg, #080d18, #10234a 60%, #102b57);
     border-bottom: 1px solid var(--border);
 }
 
@@ -182,7 +186,7 @@ input {
 }
 
 .kicker {
-    color: var(--green);
+    color: var(--blue-light);
     font-size: 10px;
     font-weight: 900;
     letter-spacing: 2px;
@@ -198,13 +202,13 @@ input {
 }
 
 .hero h1 span {
-    color: var(--green);
+    color: var(--blue);
 }
 
 .hero p {
     max-width: 560px;
     margin-top: 20px;
-    color: #aab4a8;
+    color: #c0ccdf;
     font-size: 15px;
     line-height: 1.8;
 }
@@ -251,11 +255,11 @@ input {
 }
 
 .search-wrapper input:focus {
-    border-color: var(--green);
+    border-color: var(--blue);
 }
 
 .search-wrapper input::placeholder {
-    color: #687167;
+    color: #68788f;
 }
 
 .search-icon {
@@ -289,14 +293,14 @@ input {
 }
 
 .filter-btn:hover {
-    border-color: var(--green);
-    color: var(--green);
+    border-color: var(--blue);
+    color: var(--blue-light);
 }
 
 .filter-btn.active {
-    background: var(--green);
-    color: #10160d;
-    border-color: var(--green);
+    background: var(--blue);
+    color: white;
+    border-color: var(--blue);
 }
 
 /* COMMAND CARDS */
@@ -316,7 +320,7 @@ input {
 }
 
 .command-card:hover {
-    border-color: #526e44;
+    border-color: var(--blue);
     transform: translateY(-2px);
 }
 
@@ -329,7 +333,7 @@ input {
 }
 
 .command-category {
-    color: var(--green);
+    color: var(--blue-light);
     font-size: 9px;
     font-weight: 900;
     letter-spacing: 1.5px;
@@ -338,8 +342,8 @@ input {
 
 .command-badge {
     padding: 5px 8px;
-    background: rgba(155,229,100,.10);
-    color: var(--green);
+    background: rgba(38,117,245,.13);
+    color: var(--blue-light);
     border-radius: 4px;
     font-size: 9px;
     font-weight: 800;
@@ -352,13 +356,13 @@ input {
     justify-content: space-between;
     gap: 10px;
     padding: 12px;
-    background: #090c09;
+    background: #080d18;
     border: 1px solid var(--border);
     border-radius: 6px;
 }
 
 .command-code code {
-    color: var(--green);
+    color: var(--blue-light);
     font-family: Consolas, monospace;
     font-size: 13px;
     font-weight: 700;
@@ -370,7 +374,7 @@ input {
     padding: 7px 10px;
     border: 0;
     border-radius: 5px;
-    background: #283327;
+    background: #1c3152;
     color: white;
     font-size: 10px;
     font-weight: 800;
@@ -379,13 +383,12 @@ input {
 }
 
 .command-copy:hover {
-    background: var(--green);
-    color: #10160d;
+    background: var(--blue);
 }
 
 .command-copy.copied {
-    background: var(--green);
-    color: #10160d;
+    background: var(--blue);
+    color: white;
 }
 
 .command-card h3 {
@@ -421,9 +424,9 @@ input {
     gap: 25px;
     padding: 30px;
     background:
-        radial-gradient(ellipse at 100% 0%, rgba(155,229,100,.12), transparent 55%),
-        #121a12;
-    border: 1px solid #34432f;
+        radial-gradient(ellipse at 100% 0%, rgba(38,117,245,.18), transparent 55%),
+        #111c30;
+    border: 1px solid #293d60;
     border-radius: 10px;
 }
 
@@ -445,7 +448,7 @@ input {
 
 footer {
     padding: 42px 25px;
-    background: #080a08;
+    background: #070b13;
     border-top: 1px solid var(--border);
 }
 
@@ -461,10 +464,6 @@ footer {
 .footer-brand strong {
     font-size: 23px;
     font-weight: 900;
-}
-
-.footer-brand strong span {
-    color: var(--green);
 }
 
 .footer-brand p {
@@ -486,7 +485,7 @@ footer {
 }
 
 .footer-links a:hover {
-    color: var(--green);
+    color: var(--blue-light);
 }
 
 .copyright {
@@ -494,7 +493,7 @@ footer {
     margin: 30px auto 0;
     padding-top: 20px;
     border-top: 1px solid var(--border);
-    color: #606a60;
+    color: #606d82;
     font-size: 10px;
 }
 
@@ -503,7 +502,7 @@ footer {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-    outline: 2px solid var(--green);
+    outline: 2px solid var(--blue-light);
     outline-offset: 4px;
 }
 
@@ -583,52 +582,50 @@ input:focus-visible {
 <!-- NAVIGATION -->
 
 <div class="topbar">
-    <nav class="nav" aria-label="Main navigation">
+<nav class="nav" aria-label="Main navigation">
 
-        <a href="/" class="logo">4b<span>4u</span></a>
+    <a href="/" class="logo">
+        <span class="logo-blue">4b</span><span class="logo-white">4u</span>
+    </a>
 
-        <div class="nav-links">
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#join">Connect</a>
+        <a href="/#features">Features</a>
+        <a href="/#news">News</a>
+        <a href="/commands/" class="active">Commands</a>
 
-            <a href="/">Home</a>
-            <a href="/#join">Connect</a>
-            <a href="/#features">Features</a>
-            <a href="/#news">News</a>
-            <a href="/commands/" class="active">Commands</a>
+        <a class="discord-btn"
+           href="https://discord.gg/4Y8dMxH6zx"
+           target="_blank"
+           rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M19.73 5.05A19.7 19.7 0 0 0 14.9 3.56l-.59 1.2a18.2 18.2 0 0 0-4.62 0l-.6-1.2a19.7 19.7 0 0 0-4.82 1.5C1.2 9.5.37 13.84.78 18.12a19.8 19.8 0 0 0 5.91 2.98l1.27-2.08c-.7-.26-1.36-.59-1.99-.98l.49-.38c3.84 1.8 8.02 1.8 11.81 0l.5.38c-.64.39-1.3.72-2 .98l1.27 2.08a19.8 19.8 0 0 0 5.91-2.98c.5-4.97-.85-9.27-4.22-13.07ZM8.75 14.94c-1.15 0-2.09-1.05-2.09-2.34s.92-2.34 2.09-2.34 2.11 1.06 2.09 2.34c0 1.29-.92 2.34-2.09 2.34Zm6.5 0c-1.15 0-2.09-1.05-2.09-2.34s.92-2.34 2.09-2.34 2.11 1.06 2.09 2.34c0 1.29-.92 2.34-2.09 2.34Z"/>
+            </svg>
+            Discord
+        </a>
 
-            <a
-                class="discord-btn"
-                href="https://discord.gg/4Y8dMxH6zx"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Join the 4b4u Discord server"
-            >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill="currentColor" d="M19.73 5.05A19.7 19.7 0 0 0 14.9 3.56l-.59 1.2a18.2 18.2 0 0 0-4.62 0l-.6-1.2a19.7 19.7 0 0 0-4.82 1.5C1.2 9.5.37 13.84.78 18.12a19.8 19.8 0 0 0 5.91 2.98l1.27-2.08c-.7-.26-1.36-.59-1.99-.98l.49-.38c3.84 1.8 8.02 1.8 11.81 0l.5.38c-.64.39-1.3.72-2 .98l1.27 2.08a19.8 19.8 0 0 0 5.91-2.98c.5-4.97-.85-9.27-4.22-13.07ZM8.75 14.94c-1.15 0-2.09-1.05-2.09-2.34s.92-2.34 2.09-2.34 2.11 1.06 2.09 2.34c0 1.29-.92 2.34-2.09 2.34Zm6.5 0c-1.15 0-2.09-1.05-2.09-2.34s.92-2.34 2.09-2.34 2.11 1.06 2.09 2.34c0 1.29-.92 2.34-2.09 2.34Z"/>
-                </svg>
-                Discord
-            </a>
+        <a href="/#join" class="nav-cta">Play Now ↗</a>
+    </div>
 
-            <a href="/#join" class="nav-cta">Play Now ↗</a>
-
-        </div>
-    </nav>
+</nav>
 </div>
 
 <!-- HERO -->
 
 <header class="hero">
-    <div class="hero-inner">
+<div class="hero-inner">
 
-        <div class="kicker">4b4u Server Information</div>
+    <div class="kicker">4b4u Server Information</div>
 
-        <h1>Server <span>Commands.</span></h1>
+    <h1>Server <span>Commands.</span></h1>
 
-        <p>
-            Find all available commands for your 4b4u experience.
-            Search the command list and copy commands directly.
-        </p>
+    <p>
+        Find all available commands for your 4b4u experience.
+        Search the command list and copy commands directly.
+    </p>
 
-    </div>
+</div>
 </header>
 
 <!-- COMMANDS -->
@@ -643,8 +640,6 @@ input:focus-visible {
         <p>Search by command name or description.</p>
     </div>
 
-    <!-- SEARCH -->
-
     <div class="search-wrapper">
         <span class="search-icon" aria-hidden="true">⌕</span>
         <input
@@ -655,8 +650,6 @@ input:focus-visible {
             aria-label="Search commands"
         >
     </div>
-
-    <!-- FILTERS -->
 
     <div class="filters" aria-label="Command categories">
 
@@ -674,8 +667,6 @@ input:focus-visible {
 
     </div>
 
-    <!-- COMMAND CARDS -->
-
     <div class="commands-grid" id="commandsGrid">
 
         <!-- HOME COMMANDS -->
@@ -689,13 +680,10 @@ input:focus-visible {
 
             <div class="command-code">
                 <code>/sethome name</code>
-                <button class="command-copy" data-copy="/sethome name" type="button">
-                    Copy
-                </button>
+                <button class="command-copy" data-copy="/sethome name" type="button">Copy</button>
             </div>
 
             <h3>Set Home</h3>
-
             <p>
                 Saves your current location as a home.
                 Replace "name" with the name you want to give your home.
@@ -712,16 +700,11 @@ input:focus-visible {
 
             <div class="command-code">
                 <code>/homes</code>
-                <button class="command-copy" data-copy="/homes" type="button">
-                    Copy
-                </button>
+                <button class="command-copy" data-copy="/homes" type="button">Copy</button>
             </div>
 
             <h3>List Homes</h3>
-
-            <p>
-                Displays your saved homes.
-            </p>
+            <p>Displays your saved homes.</p>
 
         </article>
 
@@ -736,13 +719,10 @@ input:focus-visible {
 
             <div class="command-code">
                 <code>/register password password</code>
-                <button class="command-copy" data-copy="/register password password" type="button">
-                    Copy
-                </button>
+                <button class="command-copy" data-copy="/register password password" type="button">Copy</button>
             </div>
 
             <h3>Register</h3>
-
             <p>
                 Registers your account with a password.
                 Enter your password twice.
@@ -759,16 +739,11 @@ input:focus-visible {
 
             <div class="command-code">
                 <code>/login password</code>
-                <button class="command-copy" data-copy="/login password" type="button">
-                    Copy
-                </button>
+                <button class="command-copy" data-copy="/login password" type="button">Copy</button>
             </div>
 
             <h3>Login</h3>
-
-            <p>
-                Logs you into your registered account using your password.
-            </p>
+            <p>Logs you into your registered account using your password.</p>
 
         </article>
 
@@ -781,16 +756,11 @@ input:focus-visible {
 
             <div class="command-code">
                 <code>/unregister password</code>
-                <button class="command-copy" data-copy="/unregister password" type="button">
-                    Copy
-                </button>
+                <button class="command-copy" data-copy="/unregister password" type="button">Copy</button>
             </div>
 
             <h3>Unregister</h3>
-
-            <p>
-                Unregisters your account using your current password.
-            </p>
+            <p>Unregisters your account using your current password.</p>
 
         </article>
 
@@ -809,24 +779,23 @@ input:focus-visible {
 <div class="container">
 
     <div class="discord-panel">
+
         <div>
             <h2>Need more information?</h2>
-            <p>
-                Visit the 4b4u Discord server for updates and community support.
-            </p>
+            <p>Visit the 4b4u Discord server for updates and community support.</p>
         </div>
 
-        <a
-            class="discord-btn"
-            href="https://discord.gg/4Y8dMxH6zx"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
+        <a class="discord-btn"
+           href="https://discord.gg/4Y8dMxH6zx"
+           target="_blank"
+           rel="noopener noreferrer">
+
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="currentColor" d="M19.73 5.05A19.7 19.7 0 0 0 14.9 3.56l-.59 1.2a18.2 18.2 0 0 0-4.62 0l-.6-1.2a19.7 19.7 0 0 0-4.82 1.5C1.2 9.5.37 13.84.78 18.12a19.8 19.8 0 0 0 5.91 2.98l1.27-2.08c-.7-.26-1.36-.59-1.99-.98l.49-.38c3.84 1.8 8.02 1.8 11.81 0l.5.38c-.64.39-1.3.72-2 .98l1.27 2.08a19.8 19.8 0 0 0 5.91-2.98c.5-4.97-.85-9.27-4.22-13.07ZM8.75 14.94c-1.15 0-2.09-1.05-2.09-2.34s.92-2.34 2.09-2.34 2.11 1.06 2.09 2.34c0 1.29-.92 2.34-2.09 2.34Zm6.5 0c-1.15 0-2.09-1.05-2.09-2.34s.92-2.34 2.09-2.34 2.11 1.06 2.09 2.34c0 1.29-.92 2.34-2.09 2.34Z"/>
             </svg>
             Join Discord
         </a>
+
     </div>
 
 </div>
@@ -836,31 +805,26 @@ input:focus-visible {
 <!-- FOOTER -->
 
 <footer>
+<div class="footer-inner">
 
-    <div class="footer-inner">
-
-        <div class="footer-brand">
-            <strong>4b<span>4u</span></strong>
-            <p>Your world. Your freedom.</p>
-        </div>
-
-        <div class="footer-links">
-            <a href="/">Home</a>
-            <a href="/#join">Connect</a>
-            <a href="/#news">News</a>
-            <a href="/commands/">Commands</a>
-            <a href="https://discord.gg/4Y8dMxH6zx" target="_blank" rel="noopener noreferrer">Discord</a>
-        </div>
-
+    <div class="footer-brand">
+        <strong><span style="color:#2675f5">4b</span><span style="color:#ffffff">4u</span></strong>
+        <p>Your world. Your freedom.</p>
     </div>
 
-    <div class="copyright">
-        <p>
-            <strong>4b4u</strong> © 2026.
-            Not affiliated with Mojang or Microsoft.
-        </p>
+    <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/#join">Connect</a>
+        <a href="/#news">News</a>
+        <a href="/commands/">Commands</a>
+        <a href="https://discord.gg/4Y8dMxH6zx" target="_blank" rel="noopener noreferrer">Discord</a>
     </div>
 
+</div>
+
+<div class="copyright">
+    <p><strong>4b4u</strong> © 2026. Not affiliated with Mojang or Microsoft.</p>
+</div>
 </footer>
 
 <script>
@@ -893,15 +857,12 @@ function filterCommands() {
 
         card.style.display = visible ? "" : "none";
 
-        if (visible) {
-            visibleCount++;
-        }
+        if (visible) visibleCount++;
 
     });
 
     noResults.style.display =
         visibleCount === 0 ? "block" : "none";
-
 }
 
 searchInput.addEventListener("input", filterCommands);
@@ -943,7 +904,6 @@ document.querySelectorAll(".command-copy").forEach(button => {
             } else {
 
                 const field = document.createElement("textarea");
-
                 field.value = command;
                 field.style.position = "fixed";
                 field.style.opacity = "0";
@@ -952,12 +912,9 @@ document.querySelectorAll(".command-copy").forEach(button => {
                 field.select();
 
                 const copied = document.execCommand("copy");
-
                 field.remove();
 
-                if (!copied) {
-                    throw new Error("Copy failed");
-                }
+                if (!copied) throw new Error("Copy failed");
 
             }
 
