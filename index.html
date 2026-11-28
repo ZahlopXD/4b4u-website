@@ -96,7 +96,7 @@ button {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 29px;
+    gap: 24px;
 }
 
 .nav-links a {
@@ -121,6 +121,37 @@ button {
 .nav-links .nav-cta:hover {
     background: #b4f18b;
     color: #10160d;
+}
+
+/* DISCORD BUTTON */
+
+.discord-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid #5865f2;
+    border-radius: 7px;
+    color: white !important;
+    background: #5865f2;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.discord-btn:hover {
+    background: #4752c4;
+    border-color: #4752c4;
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+.discord-btn svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
 }
 
 /* HERO */
@@ -631,6 +662,22 @@ button:focus-visible {
     outline-offset: 4px;
 }
 
+/* MOBILE */
+
+@media (max-width: 850px) {
+    .nav {
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+}
+
 @media (max-width: 700px) {
     .nav {
         padding: 15px 18px;
@@ -650,6 +697,10 @@ button:focus-visible {
 
     .nav-links .nav-cta {
         padding: 8px 11px;
+    }
+
+    .discord-btn {
+        padding: 8px 10px;
     }
 
     .hero {
@@ -716,16 +767,35 @@ button:focus-visible {
 <!-- NAVIGATION -->
 
 <div class="topbar">
-    <nav class="nav">
+    <nav class="nav" aria-label="Main navigation">
+
         <a href="#home" class="logo">4b<span>4u</span></a>
 
         <div class="nav-links">
+
             <a href="#home">Home</a>
             <a href="#join">Connect</a>
             <a href="#features">Features</a>
             <a href="#news">News</a>
             <a href="#about">About</a>
+
+            <!-- DISCORD BUTTON -->
+
+            <a
+                class="discord-btn"
+                href="https://discord.gg/4Y8dMxH6zx"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Join the 4b4u Discord server"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M19.73 5.05A19.7 19.7 0 0 0 14.9 3.56l-.59 1.2a18.2 18.2 0 0 0-4.62 0l-.6-1.2a19.7 19.7 0 0 0-4.82 1.5C1.2 9.5.37 13.84.78 18.12a19.8 19.8 0 0 0 5.91 2.98l1.27-2.08c-.7-.26-1.36-.59-1.99-.98l.49-.38c3.84 1.8 8.02 1.8 11.81 0l.5.38c-.64.39-1.3.72-2 .98l1.27 2.08a19.8 19.8 0 0 0 5.91-2.98c.5-4.97-.85-9.27-4.22-13.07ZM8.75 14.94c-1.15 0-2.09-1.05-2.09-2.34s.92-2.34 2.09-2.34 2.11 1.06 2.09 2.34c0 1.29-.92 2.34-2.09 2.34Zm6.5 0c-1.15 0-2.09-1.05-2.09-2.34s.92-2.34 2.09-2.34 2.11 1.06 2.09 2.34c0 1.29-.92 2.34-2.09 2.34Z"/>
+                </svg>
+                Discord
+            </a>
+
             <a href="#join" class="nav-cta">Play Now ↗</a>
+
         </div>
     </nav>
 </div>
@@ -733,6 +803,7 @@ button:focus-visible {
 <!-- HERO -->
 
 <header class="hero" id="home">
+
     <div class="hero-inner">
 
         <div class="eyebrow">Eaglercraft Anarchy Server</div>
@@ -749,6 +820,7 @@ button:focus-visible {
         </p>
 
         <div class="hero-actions">
+
             <a href="#join" class="btn btn-primary">
                 Join the server →
             </a>
@@ -756,9 +828,11 @@ button:focus-visible {
             <a href="#features" class="btn btn-secondary">
                 Explore server
             </a>
+
         </div>
 
         <div class="hero-bottom">
+
             <div class="hero-stat">
                 <strong>Eaglercraft</strong>
                 <span>Browser Minecraft</span>
@@ -773,9 +847,11 @@ button:focus-visible {
                 <strong>4b4u</strong>
                 <span>Your world. Your freedom.</span>
             </div>
+
         </div>
 
     </div>
+
 </header>
 
 <main>
@@ -783,58 +859,80 @@ button:focus-visible {
 <!-- CONNECT -->
 
 <section class="section join-section" id="join">
+
     <div class="container">
 
         <div class="section-heading">
+
             <div class="kicker">Start playing</div>
+
             <h2>Connect to 4b4u</h2>
+
             <p class="subtitle">
                 Join using Eaglercraft and enter the world of 4b4u.
             </p>
+
         </div>
 
         <div class="join-grid">
 
             <div class="join-card">
+
                 <div class="card-label">JavaScript Edition</div>
+
                 <h3>Eaglercraft</h3>
+
                 <p>Connect through your Eaglercraft multiplayer menu.</p>
 
                 <div class="ip-row">
+
                     <div class="ip" id="serverIP">4b4u.eagler.host</div>
+
                     <button class="copy-btn" id="copyButton" type="button">
                         Copy
                     </button>
+
                 </div>
 
                 <div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
+
             </div>
 
             <div class="join-card">
+
                 <div class="card-label">How to join</div>
+
                 <h3>Three simple steps</h3>
+
                 <p>1. Open Eaglercraft.</p>
                 <p>2. Go to Multiplayer and add a server.</p>
                 <p>3. Enter the IP and start playing.</p>
+
             </div>
 
         </div>
 
     </div>
+
 </section>
 
 <!-- FEATURES -->
 
 <section class="section" id="features">
+
     <div class="container">
 
         <div class="section-heading">
+
             <div class="kicker">The experience</div>
+
             <h2>Built for Anarchy.</h2>
+
             <p class="subtitle">
                 No protected areas. No artificial restrictions.
                 Just Minecraft survival.
             </p>
+
         </div>
 
         <div class="feature-grid">
@@ -878,19 +976,25 @@ button:focus-visible {
         </div>
 
     </div>
+
 </section>
 
 <!-- NEWS -->
 
 <section class="section news-section" id="news">
+
     <div class="container">
 
         <div class="section-heading">
+
             <div class="kicker">What's happening?</div>
+
             <h2>Latest News</h2>
+
             <p class="subtitle">
                 Server announcements, updates and community information.
             </p>
+
         </div>
 
         <div class="news-grid" id="posts" aria-live="polite">
@@ -898,14 +1002,17 @@ button:focus-visible {
         </div>
 
     </div>
+
 </section>
 
 <!-- ABOUT -->
 
 <section class="section" id="about">
+
     <div class="container">
 
         <div class="about-panel">
+
             <div class="kicker">About 4b4u</div>
 
             <h2>A world without limits.</h2>
@@ -925,22 +1032,29 @@ button:focus-visible {
             <p class="tagline">
                 Trust nobody. Survive anything.
             </p>
+
         </div>
 
     </div>
+
 </section>
 
 <!-- FAQ -->
 
 <section class="section" id="faq">
+
     <div class="container">
 
         <div class="section-heading">
+
             <div class="kicker">Need help?</div>
+
             <h2>Frequently Asked Questions</h2>
+
             <p class="subtitle">
                 Everything you need to know before joining 4b4u.
             </p>
+
         </div>
 
         <div class="faq-list">
@@ -980,12 +1094,15 @@ button:focus-visible {
         </div>
 
     </div>
+
 </section>
 
 <!-- FINAL CTA -->
 
 <section class="final-cta">
+
     <div class="container">
+
         <div class="kicker">Your adventure starts here</div>
 
         <h2>Ready to join 4b4u?</h2>
@@ -997,7 +1114,9 @@ button:focus-visible {
         <a href="#join" class="btn btn-primary">
             Play Now →
         </a>
+
     </div>
+
 </section>
 
 </main>
@@ -1005,29 +1124,46 @@ button:focus-visible {
 <!-- FOOTER -->
 
 <footer>
+
     <div class="footer-inner">
 
         <div class="footer-brand">
+
             <strong>4b<span>4u</span></strong>
+
             <p>Your world. Your freedom.</p>
+
         </div>
 
         <div class="footer-links">
+
             <a href="#home">Home</a>
             <a href="#join">Connect</a>
             <a href="#news">News</a>
             <a href="#about">About</a>
             <a href="#faq">FAQ</a>
+
+            <a
+                href="https://discord.gg/4Y8dMxH6zx"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Discord
+            </a>
+
         </div>
 
     </div>
 
     <div class="copyright">
+
         <p>
             <strong>4b4u</strong> © 2026.
             Not affiliated with Mojang or Microsoft.
         </p>
+
     </div>
+
 </footer>
 
 <script>
@@ -1126,7 +1262,9 @@ function displayPosts() {
 
 }
 
-displayPosts();
+/* Wait until posts.js has loaded */
+
+window.addEventListener("DOMContentLoaded", displayPosts);
 
 </script>
 
