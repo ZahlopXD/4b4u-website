@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#090b0a">
 
 <title>Commands — 4b4u</title>
-<meta name="description" content="Explore the available and commonly used commands for the 4b4u Minecraft anarchy server.">
+<meta name="description" content="Explore the available commands for the 4b4u Minecraft anarchy server.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,6 +101,7 @@ input {
     font-size: 12px;
     font-weight: 700;
     transition: .2s;
+    white-space: nowrap;
 }
 
 .nav-links a:hover,
@@ -245,29 +246,6 @@ input {
     font-size: 13px;
 }
 
-/* NOTICE */
-
-.notice {
-    padding: 20px 23px;
-    margin-bottom: 35px;
-    background: rgba(155,229,100,.06);
-    border: 1px solid rgba(155,229,100,.22);
-    border-left: 3px solid var(--green);
-    border-radius: 7px;
-}
-
-.notice strong {
-    color: var(--green);
-    font-size: 13px;
-}
-
-.notice p {
-    margin-top: 5px;
-    color: #aab4a8;
-    font-size: 12px;
-    line-height: 1.8;
-}
-
 /* SEARCH */
 
 .search-wrapper {
@@ -336,7 +314,7 @@ input {
     border-color: var(--green);
 }
 
-/* COMMAND GRID */
+/* COMMAND CARDS */
 
 .commands-grid {
     display: grid;
@@ -454,7 +432,7 @@ input {
     font-size: 13px;
 }
 
-/* FOOTER CTA */
+/* DISCORD PANEL */
 
 .discord-panel {
     display: flex;
@@ -682,15 +660,6 @@ input:focus-visible {
 <section class="commands-section">
 <div class="container">
 
-    <div class="notice">
-        <strong>Important: Command availability</strong>
-        <p>
-            Not every command listed below is confirmed to be enabled
-            on 4b4u. Plugin commands depend on the server configuration.
-            Use /help in-game to see which commands are actually available.
-        </p>
-    </div>
-
     <div class="section-heading">
         <div class="kicker">Command Directory</div>
         <h2>Find a command</h2>
@@ -736,8 +705,6 @@ input:focus-visible {
 
     <div class="commands-grid" id="commandsGrid">
 
-        <!-- BASIC -->
-
         <article class="command-card" data-category="basic">
             <div class="command-top">
                 <span class="command-category">Basic</span>
@@ -756,12 +723,10 @@ input:focus-visible {
             </p>
         </article>
 
-        <!-- CHAT -->
-
         <article class="command-card" data-category="chat">
             <div class="command-top">
                 <span class="command-category">Chat</span>
-                <span class="command-badge">Plugin-dependent</span>
+                <span class="command-badge">Plugin</span>
             </div>
 
             <div class="command-code">
@@ -772,14 +737,13 @@ input:focus-visible {
             <h3>Private Message</h3>
             <p>
                 Sends a private message to another player.
-                Availability depends on the server configuration.
             </p>
         </article>
 
         <article class="command-card" data-category="chat">
             <div class="command-top">
                 <span class="command-category">Chat</span>
-                <span class="command-badge">Plugin-dependent</span>
+                <span class="command-badge">Plugin</span>
             </div>
 
             <div class="command-code">
@@ -789,15 +753,14 @@ input:focus-visible {
 
             <h3>Tell</h3>
             <p>
-                Another commonly supported way to send a private
-                message to a player.
+                Sends a private message to another player.
             </p>
         </article>
 
         <article class="command-card" data-category="chat">
             <div class="command-top">
                 <span class="command-category">Chat</span>
-                <span class="command-badge">Plugin-dependent</span>
+                <span class="command-badge">Plugin</span>
             </div>
 
             <div class="command-code">
@@ -807,15 +770,14 @@ input:focus-visible {
 
             <h3>Whisper</h3>
             <p>
-                A common short alias for private messaging.
-                It may not be enabled on 4b4u.
+                A short alias for private messaging.
             </p>
         </article>
 
         <article class="command-card" data-category="chat">
             <div class="command-top">
                 <span class="command-category">Chat</span>
-                <span class="command-badge">Plugin-dependent</span>
+                <span class="command-badge">Plugin</span>
             </div>
 
             <div class="command-code">
@@ -825,17 +787,14 @@ input:focus-visible {
 
             <h3>Reply</h3>
             <p>
-                Commonly replies to the last player who sent
-                you a private message.
+                Replies to the last player who sent you a private message.
             </p>
         </article>
-
-        <!-- TELEPORT -->
 
         <article class="command-card" data-category="teleport">
             <div class="command-top">
                 <span class="command-category">Teleport</span>
-                <span class="command-badge">Plugin-dependent</span>
+                <span class="command-badge">Plugin</span>
             </div>
 
             <div class="command-code">
@@ -845,15 +804,14 @@ input:focus-visible {
 
             <h3>Spawn</h3>
             <p>
-                Teleports you to the server spawn, if this
-                command is enabled.
+                Teleports you to the server spawn.
             </p>
         </article>
 
         <article class="command-card" data-category="teleport">
             <div class="command-top">
                 <span class="command-category">Teleport</span>
-                <span class="command-badge">Plugin-dependent</span>
+                <span class="command-badge">Plugin</span>
             </div>
 
             <div class="command-code">
@@ -863,15 +821,14 @@ input:focus-visible {
 
             <h3>Teleport Request</h3>
             <p>
-                Requests permission to teleport to another player,
-                if a teleport plugin is installed.
+                Requests permission to teleport to another player.
             </p>
         </article>
 
         <article class="command-card" data-category="teleport">
             <div class="command-top">
                 <span class="command-category">Teleport</span>
-                <span class="command-badge">Plugin-dependent</span>
+                <span class="command-badge">Plugin</span>
             </div>
 
             <div class="command-code">
@@ -881,15 +838,14 @@ input:focus-visible {
 
             <h3>Home</h3>
             <p>
-                Teleports you to a saved home location,
-                if a home system exists.
+                Teleports you to a saved home location.
             </p>
         </article>
 
         <article class="command-card" data-category="teleport">
             <div class="command-top">
                 <span class="command-category">Teleport</span>
-                <span class="command-badge">Plugin-dependent</span>
+                <span class="command-badge">Plugin</span>
             </div>
 
             <div class="command-code">
@@ -899,8 +855,7 @@ input:focus-visible {
 
             <h3>Set Home</h3>
             <p>
-                Saves your current location as a home,
-                if a home system exists.
+                Saves your current location as a home.
             </p>
         </article>
 
