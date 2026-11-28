@@ -1,0 +1,1097 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b0a">
+
+<title>Commands — 4b4u</title>
+<meta name="description" content="Explore the available and commonly used commands for the 4b4u Minecraft anarchy server.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090b0a;
+    --surface: #101310;
+    --border: #252c26;
+    --green: #9be564;
+    --white: #f4f6f2;
+    --muted: #929b91;
+    --max: 1160px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Inter, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+.container {
+    max-width: var(--max);
+    padding: 0 25px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9, 11, 10, .95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav {
+    max-width: var(--max);
+    min-height: 76px;
+    padding: 0 25px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.nav-links a {
+    color: #a6ada5;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--green);
+}
+
+.nav-links .nav-cta {
+    background: var(--green);
+    color: #10160d;
+    padding: 11px 18px;
+    border-radius: 7px;
+}
+
+.nav-links .nav-cta:hover {
+    background: #b4f18b;
+    color: #10160d;
+}
+
+/* DISCORD */
+
+.discord-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid #5865f2;
+    border-radius: 7px;
+    background: #5865f2;
+    color: white !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.discord-btn:hover {
+    background: #4752c4;
+    border-color: #4752c4;
+    transform: translateY(-2px);
+}
+
+.discord-btn svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 25px 85px;
+    background:
+        radial-gradient(ellipse at 80% 40%, rgba(100,175,65,.15), transparent 45%),
+        linear-gradient(120deg, #0b100c, #111a11 55%, #101710);
+    border-bottom: 1px solid var(--border);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+    background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to right, transparent, black);
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: var(--max);
+    margin: auto;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 28px;
+}
+
+.breadcrumb a:hover {
+    color: var(--green);
+}
+
+.breadcrumb span {
+    color: var(--green);
+}
+
+.kicker {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin-top: 12px;
+    font-size: clamp(52px, 8vw, 83px);
+    font-weight: 900;
+    letter-spacing: -5px;
+    line-height: 1.05;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    max-width: 560px;
+    margin-top: 20px;
+    color: #aab4a8;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* MAIN CONTENT */
+
+.commands-section {
+    padding: 65px 0 90px;
+}
+
+.section-heading {
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    margin-top: 9px;
+    font-size: 29px;
+    letter-spacing: -1px;
+}
+
+.section-heading p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* NOTICE */
+
+.notice {
+    padding: 20px 23px;
+    margin-bottom: 35px;
+    background: rgba(155,229,100,.06);
+    border: 1px solid rgba(155,229,100,.22);
+    border-left: 3px solid var(--green);
+    border-radius: 7px;
+}
+
+.notice strong {
+    color: var(--green);
+    font-size: 13px;
+}
+
+.notice p {
+    margin-top: 5px;
+    color: #aab4a8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* SEARCH */
+
+.search-wrapper {
+    position: relative;
+    margin-bottom: 28px;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding: 16px 18px 16px 46px;
+    background: var(--surface);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.search-wrapper input:focus {
+    border-color: var(--green);
+}
+
+.search-wrapper input::placeholder {
+    color: #687167;
+}
+
+.search-icon {
+    position: absolute;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 17px;
+}
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.filter-btn:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.filter-btn.active {
+    background: var(--green);
+    color: #10160d;
+    border-color: var(--green);
+}
+
+/* COMMAND GRID */
+
+.commands-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.command-card {
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    transition: .2s;
+}
+
+.command-card:hover {
+    border-color: #526e44;
+    transform: translateY(-2px);
+}
+
+.command-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.command-category {
+    color: var(--green);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.command-badge {
+    padding: 5px 8px;
+    background: #202820;
+    color: #aab4a8;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.command-badge.core {
+    background: rgba(155,229,100,.10);
+    color: var(--green);
+}
+
+.command-code {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    background: #090c09;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.command-code code {
+    color: var(--green);
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.command-copy {
+    flex-shrink: 0;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 5px;
+    background: #283327;
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.command-copy:hover {
+    background: var(--green);
+    color: #10160d;
+}
+
+.command-copy.copied {
+    background: var(--green);
+    color: #10160d;
+}
+
+.command-card h3 {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.command-card p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* EMPTY SEARCH */
+
+.no-results {
+    display: none;
+    padding: 50px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 9px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+/* FOOTER CTA */
+
+.discord-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 30px;
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(155,229,100,.12), transparent 55%),
+        #121a12;
+    border: 1px solid #34432f;
+    border-radius: 10px;
+}
+
+.discord-panel h2 {
+    font-size: 22px;
+}
+
+.discord-panel p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.discord-panel .discord-btn {
+    flex-shrink: 0;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 42px 25px;
+    background: #080a08;
+    border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+    max-width: var(--max);
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-brand strong {
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.footer-brand strong span {
+    color: var(--green);
+}
+
+.footer-brand p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.footer-links a:hover {
+    color: var(--green);
+}
+
+.copyright {
+    max-width: var(--max);
+    margin: 30px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: #606a60;
+    font-size: 10px;
+}
+
+/* ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+    .nav-links {
+        gap: 13px;
+    }
+}
+
+@media (max-width: 700px) {
+    .nav {
+        padding: 15px 18px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .nav-links .nav-cta,
+    .discord-btn {
+        padding: 8px 10px;
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .commands-section {
+        padding: 50px 0 65px;
+    }
+
+    .commands-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .discord-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<div class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+
+        <a href="/" class="logo">4b<span>4u</span></a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#join">Connect</a>
+            <a href="/#features">Features</a>
+            <a href="/#news">News</a>
+            <a href="/commands/" class="active">Commands</a>
+
+            <a
+                class="discord-btn"
+                href="https://discord.gg/4Y8dMxH6zx"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Join the 4b4u Discord server"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M19.73 5.05A19.7 19.7 0 0 0 14.9 3.56l-.59 1.2a18.2 18.2 0 0 0-4.62 0l-.6-1.2a19.7 19.7 0 0 0-4.82 1.5C1.2 9.5.37 13.84.78 18.12a19.8 19.8 0 0 0 5.91 2.98l1.27-2.08c-.7-.26-1.36-.59-1.99-.98l.49-.38c3.84 1.8 8.02 1.8 11.81 0l.5.38c-.64.39-1.3.72-2 .98l1.27 2.08a19.8 19.8 0 0 0 5.91-2.98c.5-4.97-.85-9.27-4.22-13.07ZM8.75 14.94c-1.15 0-2.09-1.05-2.09-2.34s.92-2.34 2.09-2.34 2.11 1.06 2.09 2.34c0 1.29-.92 2.34-2.09 2.34Zm6.5 0c-1.15 0-2.09-1.05-2.09-2.34s.92-2.34 2.09-2.34 2.11 1.06 2.09 2.34c0 1.29-.92 2.34-2.09 2.34Z"/>
+                </svg>
+                Discord
+            </a>
+
+            <a href="/#join" class="nav-cta">Play Now ↗</a>
+        </div>
+
+    </nav>
+</div>
+
+<!-- HERO -->
+
+<header class="hero">
+    <div class="hero-inner">
+
+        <div class="breadcrumb">
+            <a href="/">Home</a> / <span>Commands</span>
+        </div>
+
+        <div class="kicker">4b4u Server Information</div>
+
+        <h1>Server <span>Commands.</span></h1>
+
+        <p>
+            Find useful commands for your 4b4u experience.
+            Search the command list and copy commands directly.
+        </p>
+
+    </div>
+</header>
+
+<!-- COMMANDS -->
+
+<main>
+<section class="commands-section">
+<div class="container">
+
+    <div class="notice">
+        <strong>Important: Command availability</strong>
+        <p>
+            Not every command listed below is confirmed to be enabled
+            on 4b4u. Plugin commands depend on the server configuration.
+            Use /help in-game to see which commands are actually available.
+        </p>
+    </div>
+
+    <div class="section-heading">
+        <div class="kicker">Command Directory</div>
+        <h2>Find a command</h2>
+        <p>Search by command name or description.</p>
+    </div>
+
+    <!-- SEARCH -->
+
+    <div class="search-wrapper">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+            id="commandSearch"
+            type="search"
+            placeholder="Search commands... e.g. help, message, home"
+            autocomplete="off"
+            aria-label="Search commands"
+        >
+    </div>
+
+    <!-- FILTERS -->
+
+    <div class="filters" aria-label="Command categories">
+
+        <button class="filter-btn active" data-filter="all" type="button">
+            All Commands
+        </button>
+
+        <button class="filter-btn" data-filter="basic" type="button">
+            Basic
+        </button>
+
+        <button class="filter-btn" data-filter="chat" type="button">
+            Chat
+        </button>
+
+        <button class="filter-btn" data-filter="teleport" type="button">
+            Teleport
+        </button>
+
+    </div>
+
+    <!-- COMMAND CARDS -->
+
+    <div class="commands-grid" id="commandsGrid">
+
+        <!-- BASIC -->
+
+        <article class="command-card" data-category="basic">
+            <div class="command-top">
+                <span class="command-category">Basic</span>
+                <span class="command-badge core">Vanilla</span>
+            </div>
+
+            <div class="command-code">
+                <code>/help</code>
+                <button class="command-copy" data-copy="/help" type="button">Copy</button>
+            </div>
+
+            <h3>Help</h3>
+            <p>
+                Displays help information and commands available
+                to your player on the server.
+            </p>
+        </article>
+
+        <!-- CHAT -->
+
+        <article class="command-card" data-category="chat">
+            <div class="command-top">
+                <span class="command-category">Chat</span>
+                <span class="command-badge">Plugin-dependent</span>
+            </div>
+
+            <div class="command-code">
+                <code>/msg player message</code>
+                <button class="command-copy" data-copy="/msg player message" type="button">Copy</button>
+            </div>
+
+            <h3>Private Message</h3>
+            <p>
+                Sends a private message to another player.
+                Availability depends on the server configuration.
+            </p>
+        </article>
+
+        <article class="command-card" data-category="chat">
+            <div class="command-top">
+                <span class="command-category">Chat</span>
+                <span class="command-badge">Plugin-dependent</span>
+            </div>
+
+            <div class="command-code">
+                <code>/tell player message</code>
+                <button class="command-copy" data-copy="/tell player message" type="button">Copy</button>
+            </div>
+
+            <h3>Tell</h3>
+            <p>
+                Another commonly supported way to send a private
+                message to a player.
+            </p>
+        </article>
+
+        <article class="command-card" data-category="chat">
+            <div class="command-top">
+                <span class="command-category">Chat</span>
+                <span class="command-badge">Plugin-dependent</span>
+            </div>
+
+            <div class="command-code">
+                <code>/w player message</code>
+                <button class="command-copy" data-copy="/w player message" type="button">Copy</button>
+            </div>
+
+            <h3>Whisper</h3>
+            <p>
+                A common short alias for private messaging.
+                It may not be enabled on 4b4u.
+            </p>
+        </article>
+
+        <article class="command-card" data-category="chat">
+            <div class="command-top">
+                <span class="command-category">Chat</span>
+                <span class="command-badge">Plugin-dependent</span>
+            </div>
+
+            <div class="command-code">
+                <code>/r message</code>
+                <button class="command-copy" data-copy="/r message" type="button">Copy</button>
+            </div>
+
+            <h3>Reply</h3>
+            <p>
+                Commonly replies to the last player who sent
+                you a private message.
+            </p>
+        </article>
+
+        <!-- TELEPORT -->
+
+        <article class="command-card" data-category="teleport">
+            <div class="command-top">
+                <span class="command-category">Teleport</span>
+                <span class="command-badge">Plugin-dependent</span>
+            </div>
+
+            <div class="command-code">
+                <code>/spawn</code>
+                <button class="command-copy" data-copy="/spawn" type="button">Copy</button>
+            </div>
+
+            <h3>Spawn</h3>
+            <p>
+                Teleports you to the server spawn, if this
+                command is enabled.
+            </p>
+        </article>
+
+        <article class="command-card" data-category="teleport">
+            <div class="command-top">
+                <span class="command-category">Teleport</span>
+                <span class="command-badge">Plugin-dependent</span>
+            </div>
+
+            <div class="command-code">
+                <code>/tpa player</code>
+                <button class="command-copy" data-copy="/tpa player" type="button">Copy</button>
+            </div>
+
+            <h3>Teleport Request</h3>
+            <p>
+                Requests permission to teleport to another player,
+                if a teleport plugin is installed.
+            </p>
+        </article>
+
+        <article class="command-card" data-category="teleport">
+            <div class="command-top">
+                <span class="command-category">Teleport</span>
+                <span class="command-badge">Plugin-dependent</span>
+            </div>
+
+            <div class="command-code">
+                <code>/home</code>
+                <button class="command-copy" data-copy="/home" type="button">Copy</button>
+            </div>
+
+            <h3>Home</h3>
+            <p>
+                Teleports you to a saved home location,
+                if a home system exists.
+            </p>
+        </article>
+
+        <article class="command-card" data-category="teleport">
+            <div class="command-top">
+                <span class="command-category">Teleport</span>
+                <span class="command-badge">Plugin-dependent</span>
+            </div>
+
+            <div class="command-code">
+                <code>/sethome</code>
+                <button class="command-copy" data-copy="/sethome" type="button">Copy</button>
+            </div>
+
+            <h3>Set Home</h3>
+            <p>
+                Saves your current location as a home,
+                if a home system exists.
+            </p>
+        </article>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        No commands found. Try a different search.
+    </div>
+
+</div>
+</section>
+
+<!-- DISCORD -->
+
+<section class="section">
+<div class="container">
+
+    <div class="discord-panel">
+        <div>
+            <h2>Need more information?</h2>
+            <p>
+                Visit the 4b4u Discord server for updates and community support.
+            </p>
+        </div>
+
+        <a
+            class="discord-btn"
+            href="https://discord.gg/4Y8dMxH6zx"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M19.73 5.05A19.7 19.7 0 0 0 14.9 3.56l-.59 1.2a18.2 18.2 0 0 0-4.62 0l-.6-1.2a19.7 19.7 0 0 0-4.82 1.5C1.2 9.5.37 13.84.78 18.12a19.8 19.8 0 0 0 5.91 2.98l1.27-2.08c-.7-.26-1.36-.59-1.99-.98l.49-.38c3.84 1.8 8.02 1.8 11.81 0l.5.38c-.64.39-1.3.72-2 .98l1.27 2.08a19.8 19.8 0 0 0 5.91-2.98c.5-4.97-.85-9.27-4.22-13.07ZM8.75 14.94c-1.15 0-2.09-1.05-2.09-2.34s.92-2.34 2.09-2.34 2.11 1.06 2.09 2.34c0 1.29-.92 2.34-2.09 2.34Zm6.5 0c-1.15 0-2.09-1.05-2.09-2.34s.92-2.34 2.09-2.34 2.11 1.06 2.09 2.34c0 1.29-.92 2.34-2.09 2.34Z"/>
+            </svg>
+            Join Discord
+        </a>
+    </div>
+
+</div>
+</section>
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="footer-inner">
+
+        <div class="footer-brand">
+            <strong>4b<span>4u</span></strong>
+            <p>Your world. Your freedom.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/#join">Connect</a>
+            <a href="/#news">News</a>
+            <a href="/commands/">Commands</a>
+            <a href="https://discord.gg/4Y8dMxH6zx" target="_blank" rel="noopener noreferrer">Discord</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        <p>
+            <strong>4b4u</strong> © 2026.
+            Not affiliated with Mojang or Microsoft.
+        </p>
+    </div>
+</footer>
+
+<script>
+
+/* COMMAND SEARCH AND FILTERS */
+
+const searchInput = document.getElementById("commandSearch");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const commandCards = document.querySelectorAll(".command-card");
+const noResults = document.getElementById("noResults");
+
+let activeFilter = "all";
+
+function filterCommands() {
+
+    const search = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    commandCards.forEach(card => {
+
+        const category = card.dataset.category;
+        const text = card.textContent.toLowerCase();
+
+        const matchesSearch = text.includes(search);
+
+        const matchesCategory =
+            activeFilter === "all" || category === activeFilter;
+
+        const visible = matchesSearch && matchesCategory;
+
+        card.style.display = visible ? "" : "none";
+
+        if (visible) {
+            visibleCount++;
+        }
+
+    });
+
+    noResults.style.display =
+        visibleCount === 0 ? "block" : "none";
+
+}
+
+searchInput.addEventListener("input", filterCommands);
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        filterButtons.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        activeFilter = button.dataset.filter;
+
+        filterCommands();
+
+    });
+
+});
+
+
+/* COPY COMMANDS */
+
+document.querySelectorAll(".command-copy").forEach(button => {
+
+    button.addEventListener("click", async () => {
+
+        const command = button.dataset.copy;
+        const originalText = button.textContent;
+
+        try {
+
+            if (navigator.clipboard && window.isSecureContext) {
+
+                await navigator.clipboard.writeText(command);
+
+            } else {
+
+                const field = document.createElement("textarea");
+
+                field.value = command;
+                field.style.position = "fixed";
+                field.style.opacity = "0";
+
+                document.body.appendChild(field);
+                field.select();
+
+                const copied = document.execCommand("copy");
+
+                field.remove();
+
+                if (!copied) {
+                    throw new Error("Copy failed");
+                }
+
+            }
+
+            button.textContent = "Copied!";
+            button.classList.add("copied");
+
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.classList.remove("copied");
+            }, 1500);
+
+        } catch {
+
+            button.textContent = "Failed";
+
+            setTimeout(() => {
+                button.textContent = originalText;
+            }, 1500);
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
