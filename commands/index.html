@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#090b0a">
 
 <title>Commands — 4b4u</title>
-<meta name="description" content="Explore the available commands for the 4b4u Minecraft anarchy server.">
+<meta name="description" content="Find all available commands for the 4b4u Minecraft anarchy server.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -224,7 +224,7 @@ input {
     line-height: 1.8;
 }
 
-/* MAIN CONTENT */
+/* COMMAND SECTION */
 
 .commands-section {
     padding: 65px 0 90px;
@@ -353,17 +353,12 @@ input {
 
 .command-badge {
     padding: 5px 8px;
-    background: #202820;
-    color: #aab4a8;
+    background: rgba(155,229,100,.10);
+    color: var(--green);
     border-radius: 4px;
     font-size: 9px;
     font-weight: 800;
     white-space: nowrap;
-}
-
-.command-badge.core {
-    background: rgba(155,229,100,.10);
-    color: var(--green);
 }
 
 .command-code {
@@ -608,6 +603,7 @@ input:focus-visible {
         <a href="/" class="logo">4b<span>4u</span></a>
 
         <div class="nav-links">
+
             <a href="/">Home</a>
             <a href="/#join">Connect</a>
             <a href="/#features">Features</a>
@@ -628,8 +624,8 @@ input:focus-visible {
             </a>
 
             <a href="/#join" class="nav-cta">Play Now ↗</a>
-        </div>
 
+        </div>
     </nav>
 </div>
 
@@ -647,7 +643,7 @@ input:focus-visible {
         <h1>Server <span>Commands.</span></h1>
 
         <p>
-            Find useful commands for your 4b4u experience.
+            Find all available commands for your 4b4u experience.
             Search the command list and copy commands directly.
         </p>
 
@@ -673,7 +669,7 @@ input:focus-visible {
         <input
             id="commandSearch"
             type="search"
-            placeholder="Search commands... e.g. help, message, home"
+            placeholder="Search commands... e.g. home, login, register"
             autocomplete="off"
             aria-label="Search commands"
         >
@@ -687,16 +683,12 @@ input:focus-visible {
             All Commands
         </button>
 
-        <button class="filter-btn" data-filter="basic" type="button">
-            Basic
+        <button class="filter-btn" data-filter="homes" type="button">
+            Homes
         </button>
 
-        <button class="filter-btn" data-filter="chat" type="button">
-            Chat
-        </button>
-
-        <button class="filter-btn" data-filter="teleport" type="button">
-            Teleport
+        <button class="filter-btn" data-filter="account" type="button">
+            Account
         </button>
 
     </div>
@@ -705,158 +697,120 @@ input:focus-visible {
 
     <div class="commands-grid" id="commandsGrid">
 
-        <article class="command-card" data-category="basic">
+        <!-- HOME COMMANDS -->
+
+        <article class="command-card" data-category="homes">
+
             <div class="command-top">
-                <span class="command-category">Basic</span>
-                <span class="command-badge core">Vanilla</span>
+                <span class="command-category">Homes</span>
+                <span class="command-badge">Home System</span>
             </div>
 
             <div class="command-code">
-                <code>/help</code>
-                <button class="command-copy" data-copy="/help" type="button">Copy</button>
-            </div>
-
-            <h3>Help</h3>
-            <p>
-                Displays help information and commands available
-                to your player on the server.
-            </p>
-        </article>
-
-        <article class="command-card" data-category="chat">
-            <div class="command-top">
-                <span class="command-category">Chat</span>
-                <span class="command-badge">Plugin</span>
-            </div>
-
-            <div class="command-code">
-                <code>/msg player message</code>
-                <button class="command-copy" data-copy="/msg player message" type="button">Copy</button>
-            </div>
-
-            <h3>Private Message</h3>
-            <p>
-                Sends a private message to another player.
-            </p>
-        </article>
-
-        <article class="command-card" data-category="chat">
-            <div class="command-top">
-                <span class="command-category">Chat</span>
-                <span class="command-badge">Plugin</span>
-            </div>
-
-            <div class="command-code">
-                <code>/tell player message</code>
-                <button class="command-copy" data-copy="/tell player message" type="button">Copy</button>
-            </div>
-
-            <h3>Tell</h3>
-            <p>
-                Sends a private message to another player.
-            </p>
-        </article>
-
-        <article class="command-card" data-category="chat">
-            <div class="command-top">
-                <span class="command-category">Chat</span>
-                <span class="command-badge">Plugin</span>
-            </div>
-
-            <div class="command-code">
-                <code>/w player message</code>
-                <button class="command-copy" data-copy="/w player message" type="button">Copy</button>
-            </div>
-
-            <h3>Whisper</h3>
-            <p>
-                A short alias for private messaging.
-            </p>
-        </article>
-
-        <article class="command-card" data-category="chat">
-            <div class="command-top">
-                <span class="command-category">Chat</span>
-                <span class="command-badge">Plugin</span>
-            </div>
-
-            <div class="command-code">
-                <code>/r message</code>
-                <button class="command-copy" data-copy="/r message" type="button">Copy</button>
-            </div>
-
-            <h3>Reply</h3>
-            <p>
-                Replies to the last player who sent you a private message.
-            </p>
-        </article>
-
-        <article class="command-card" data-category="teleport">
-            <div class="command-top">
-                <span class="command-category">Teleport</span>
-                <span class="command-badge">Plugin</span>
-            </div>
-
-            <div class="command-code">
-                <code>/spawn</code>
-                <button class="command-copy" data-copy="/spawn" type="button">Copy</button>
-            </div>
-
-            <h3>Spawn</h3>
-            <p>
-                Teleports you to the server spawn.
-            </p>
-        </article>
-
-        <article class="command-card" data-category="teleport">
-            <div class="command-top">
-                <span class="command-category">Teleport</span>
-                <span class="command-badge">Plugin</span>
-            </div>
-
-            <div class="command-code">
-                <code>/tpa player</code>
-                <button class="command-copy" data-copy="/tpa player" type="button">Copy</button>
-            </div>
-
-            <h3>Teleport Request</h3>
-            <p>
-                Requests permission to teleport to another player.
-            </p>
-        </article>
-
-        <article class="command-card" data-category="teleport">
-            <div class="command-top">
-                <span class="command-category">Teleport</span>
-                <span class="command-badge">Plugin</span>
-            </div>
-
-            <div class="command-code">
-                <code>/home</code>
-                <button class="command-copy" data-copy="/home" type="button">Copy</button>
-            </div>
-
-            <h3>Home</h3>
-            <p>
-                Teleports you to a saved home location.
-            </p>
-        </article>
-
-        <article class="command-card" data-category="teleport">
-            <div class="command-top">
-                <span class="command-category">Teleport</span>
-                <span class="command-badge">Plugin</span>
-            </div>
-
-            <div class="command-code">
-                <code>/sethome</code>
-                <button class="command-copy" data-copy="/sethome" type="button">Copy</button>
+                <code>/sethome name</code>
+                <button class="command-copy" data-copy="/sethome name" type="button">
+                    Copy
+                </button>
             </div>
 
             <h3>Set Home</h3>
+
             <p>
                 Saves your current location as a home.
+                Replace "name" with the name you want to give your home.
             </p>
+
+        </article>
+
+        <article class="command-card" data-category="homes">
+
+            <div class="command-top">
+                <span class="command-category">Homes</span>
+                <span class="command-badge">Home System</span>
+            </div>
+
+            <div class="command-code">
+                <code>/homes</code>
+                <button class="command-copy" data-copy="/homes" type="button">
+                    Copy
+                </button>
+            </div>
+
+            <h3>List Homes</h3>
+
+            <p>
+                Displays your saved homes.
+            </p>
+
+        </article>
+
+        <!-- ACCOUNT COMMANDS -->
+
+        <article class="command-card" data-category="account">
+
+            <div class="command-top">
+                <span class="command-category">Account</span>
+                <span class="command-badge">Authentication</span>
+            </div>
+
+            <div class="command-code">
+                <code>/register passwort passwort</code>
+                <button class="command-copy" data-copy="/register passwort passwort" type="button">
+                    Copy
+                </button>
+            </div>
+
+            <h3>Register</h3>
+
+            <p>
+                Registers your account with a password.
+                Enter your password twice.
+            </p>
+
+        </article>
+
+        <article class="command-card" data-category="account">
+
+            <div class="command-top">
+                <span class="command-category">Account</span>
+                <span class="command-badge">Authentication</span>
+            </div>
+
+            <div class="command-code">
+                <code>/login passwort</code>
+                <button class="command-copy" data-copy="/login passwort" type="button">
+                    Copy
+                </button>
+            </div>
+
+            <h3>Login</h3>
+
+            <p>
+                Logs you into your registered account using your password.
+            </p>
+
+        </article>
+
+        <article class="command-card" data-category="account">
+
+            <div class="command-top">
+                <span class="command-category">Account</span>
+                <span class="command-badge">Authentication</span>
+            </div>
+
+            <div class="command-code">
+                <code>/unregister passwort</code>
+                <button class="command-copy" data-copy="/unregister passwort" type="button">
+                    Copy
+                </button>
+            </div>
+
+            <h3>Unregister</h3>
+
+            <p>
+                Unregisters your account using your current password.
+            </p>
+
         </article>
 
     </div>
@@ -901,6 +855,7 @@ input:focus-visible {
 <!-- FOOTER -->
 
 <footer>
+
     <div class="footer-inner">
 
         <div class="footer-brand">
@@ -924,6 +879,7 @@ input:focus-visible {
             Not affiliated with Mojang or Microsoft.
         </p>
     </div>
+
 </footer>
 
 <script>
