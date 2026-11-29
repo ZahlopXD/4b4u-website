@@ -55,9 +55,7 @@ function discordIcon() {
 
 function renderHeader() {
 
-    // Only these pages remain inside the About dropdown.
-    // News, Changelog, FAQ, Server Info, Server Status
-    // and About 4b4u have been removed.
+    // Only these pages remain in the About dropdown.
 
     const aboutLinks = [
         ['Gallery', '/gallery/'],
@@ -69,7 +67,7 @@ function renderHeader() {
         ['Discord Feed', '/discord/']
     ];
 
-    const aboutPages = new Set([
+    const aboutPages = [
         'gallery',
         'staff',
         'events',
@@ -77,13 +75,16 @@ function renderHeader() {
         'map',
         'spawn',
         'discord'
-    ]);
+    ];
 
-    const aboutActive = aboutPages.has(PAGE);
+    const aboutActive = aboutPages.includes(PAGE);
 
     header.innerHTML = `
       <div class="topbar">
+
         <nav class="nav" aria-label="Main navigation">
+
+          <!-- LOGO -->
 
           <a href="/" class="logo" aria-label="4b4u home">
             <span class="logo-blue">4b</span><span class="logo-white">4u</span>
@@ -91,7 +92,7 @@ function renderHeader() {
 
           <div class="nav-links">
 
-            <!-- DISCORD INVITE -->
+            <!-- 1. DISCORD INVITE -->
 
             <a
                 class="discord-btn"
@@ -102,9 +103,9 @@ function renderHeader() {
                 ${discordIcon()} Discord Invite
             </a>
 
-            <!-- ABOUT DROPDOWN -->
+            <!-- 2. ABOUT DROPDOWN -->
 
-            <details class="nav-more" ${aboutActive ? 'data-active="true"' : ''}>
+            <details class="nav-more">
 
               <summary class="${aboutActive ? 'active' : ''}">
                 About
@@ -113,19 +114,19 @@ function renderHeader() {
               <div class="nav-dropdown">
 
                 ${aboutLinks.map(([label, href]) => `
-                  <a
-                    href="${href}"
-                    ${href === `/${PAGE}/` ? 'class="active" aria-current="page"' : ''}
-                  >
-                    ${label}
-                  </a>
+                    <a
+                        href="${href}"
+                        ${href === `/${PAGE}/` ? 'class="active" aria-current="page"' : ''}
+                    >
+                        ${label}
+                    </a>
                 `).join('')}
 
               </div>
 
             </details>
 
-            <!-- STATS -->
+            <!-- 3. STATS -->
 
             <a
                 href="/players/"
@@ -135,7 +136,7 @@ function renderHeader() {
                 Stats
             </a>
 
-            <!-- COMMANDS -->
+            <!-- 4. COMMANDS -->
 
             <a
                 href="/commands/"
@@ -145,27 +146,33 @@ function renderHeader() {
                 Commands
             </a>
 
-            <!-- PLAY NOW -->
+            <!-- 5. PLAY NOW -->
 
             <a href="/#join" class="nav-cta">
                 Play Now ↗
             </a>
 
           </div>
+
         </nav>
+
       </div>
     `;
+
+    // Close dropdown when clicking outside.
 
     const aboutMenu = header.querySelector('.nav-more');
 
     document.addEventListener('click', event => {
-        if (aboutMenu && !aboutMenu.contains(event.target)) {
+        if (!aboutMenu.contains(event.target)) {
             aboutMenu.removeAttribute('open');
         }
     });
 
+    // Close dropdown with Escape.
+
     document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && aboutMenu) {
+        if (event.key === 'Escape') {
             aboutMenu.removeAttribute('open');
         }
     });
@@ -217,11 +224,18 @@ async function loadSettings() {
     }
 
     for (const row of data || []) {
-        if (Object.hasOwn(defaults, row.key) && typeof row.value === 'string') {
+
+        if (
+            Object.hasOwn(defaults, row.key) &&
+            typeof row.value === 'string'
+        ) {
             settings[row.key] = row.value;
         }
+
     }
 }
+
+/* LOAD CONTENT */
 
 async function getContent(kind, limit = 100) {
 
@@ -249,11 +263,13 @@ function formatDate(value) {
 
     const date = new Date(value);
 
-    return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-GB', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric'
-    });
+    return Number.isNaN(date.getTime())
+        ? ''
+        : date.toLocaleDateString('en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+        });
 }
 
 function contentCard(item, extraClass = '') {
@@ -278,18 +294,29 @@ function contentCard(item, extraClass = '') {
 }
 
 function noContent(message = 'Nothing has been published here yet.') {
-    return `<div class="empty-state">${escapeHTML(message)}</div>`;
+
+    return `
+      <div class="empty-state">
+        ${escapeHTML(message)}
+      </div>
+    `;
 }
 
 function pageHero(kicker, title, description) {
 
     return `
       <section class="page-hero">
+
         <div class="container">
+
           <div class="kicker">${escapeHTML(kicker)}</div>
+
           <h1>${escapeHTML(title)}</h1>
+
           <p>${escapeHTML(description)}</p>
+
         </div>
+
       </section>
     `;
 }
@@ -299,6 +326,7 @@ function pageHero(kicker, title, description) {
 function renderHome() {
 
     app.innerHTML = `
+
       <header class="hero" id="home">
 
         <div class="hero-inner">
@@ -357,7 +385,9 @@ function renderHome() {
 
           <aside class="connect-card" id="join">
 
-            <h2 class="connect-heading">Connect to 4b4u</h2>
+            <h2 class="connect-heading">
+              Connect to 4b4u
+            </h2>
 
             <div class="connect-method">
 
@@ -443,9 +473,13 @@ function renderHome() {
                 ['▦', 'Build or Break', 'Create massive structures, explore the world and leave your mark.']
             ].map(([icon, title, body]) => `
                 <article class="feature">
+
                   <div class="feature-icon">${icon}</div>
+
                   <h3>${title}</h3>
+
                   <p>${body}</p>
+
                 </article>
             `).join('')}
 
@@ -455,7 +489,7 @@ function renderHome() {
 
       </section>
 
-      <!-- NEWS -->
+      <!-- LATEST NEWS -->
 
       <section class="section section-dark">
 
@@ -472,11 +506,13 @@ function renderHome() {
           </div>
 
           <div class="news-grid" id="home-news">
+
             ${noContent(
                 configured
                     ? 'No announcements have been published yet.'
                     : 'News publishing will be available after the Supabase setup.'
             )}
+
           </div>
 
           <p style="margin-top:20px">
@@ -489,7 +525,7 @@ function renderHome() {
 
       </section>
 
-      <!-- ABOUT SECTION -->
+      <!-- ABOUT -->
 
       <section class="section">
 
@@ -517,6 +553,7 @@ function renderHome() {
         </div>
 
       </section>
+
     `;
 
     bindCopyButtons();
@@ -528,13 +565,15 @@ function renderHome() {
 function copyIcon() {
 
     return `
-      <svg viewBox="0 0 24 24"
-           fill="none"
-           stroke="currentColor"
-           stroke-width="2"
-           stroke-linecap="round"
-           stroke-linejoin="round"
-           aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
         <rect x="8" y="8" width="13" height="13" rx="2"/>
         <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
       </svg>
@@ -592,6 +631,8 @@ function bindCopyButtons() {
     });
 
 }
+
+/* HOMEPAGE NEWS */
 
 async function loadHomeNews() {
 
@@ -654,6 +695,8 @@ const pageDefinitions = {
 
 };
 
+/* CONTENT PAGES */
+
 async function renderContentPage(kind) {
 
     const [kicker, title, description] = pageDefinitions[kind];
@@ -662,7 +705,9 @@ async function renderContentPage(kind) {
       ${pageHero(kicker, title, description)}
 
       <section class="page-content">
+
         <div class="container">
+
           <div id="content-list">
             ${noContent(
                 configured
@@ -670,7 +715,9 @@ async function renderContentPage(kind) {
                     : 'Content management will be available after the Supabase setup.'
             )}
           </div>
+
         </div>
+
       </section>
     `;
 
@@ -724,7 +771,9 @@ async function renderGallery() {
       )}
 
       <section class="page-content">
+
         <div class="container">
+
           <div id="gallery-list">
             ${noContent(
                 configured
@@ -732,7 +781,9 @@ async function renderGallery() {
                     : 'Gallery uploads will be available after the Supabase setup.'
             )}
           </div>
+
         </div>
+
       </section>
     `;
 
@@ -763,16 +814,16 @@ async function renderGallery() {
         return `
           <article class="gallery-item">
 
-            <a href="${escapeHTML(url)}"
-               target="_blank"
-               rel="noopener noreferrer">
-
-              <img
-                src="${escapeHTML(url)}"
-                alt="${escapeHTML(item.caption || '4b4u screenshot')}"
-                loading="lazy"
-              >
-
+            <a
+                href="${escapeHTML(url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <img
+                    src="${escapeHTML(url)}"
+                    alt="${escapeHTML(item.caption || '4b4u screenshot')}"
+                    loading="lazy"
+                >
             </a>
 
             ${item.caption
@@ -784,7 +835,11 @@ async function renderGallery() {
 
     }).join('');
 
-    target.innerHTML = `<div class="gallery-grid">${cards}</div>`;
+    target.innerHTML = `
+      <div class="gallery-grid">
+        ${cards}
+      </div>
+    `;
 }
 
 /* FUTURE SERVER INTEGRATIONS */
@@ -820,7 +875,7 @@ function renderComingSoon(kind) {
         discord: [
             'Community Updates',
             'Discord Announcement Feed',
-            'The Discord announcement feed will be connected after the server widget or bot integration is configured.'
+            'The Discord announcement feed will be connected after the Discord integration is configured.'
         ]
 
     }[kind];
@@ -829,6 +884,7 @@ function renderComingSoon(kind) {
       ${pageHero(data[0], data[1], data[2])}
 
       <section class="page-content">
+
         <div class="container">
 
           <div class="notice">
@@ -856,6 +912,7 @@ function renderComingSoon(kind) {
           </div>
 
         </div>
+
       </section>
     `;
 }
@@ -911,6 +968,7 @@ function renderCommands() {
       )}
 
       <section class="page-content">
+
         <div class="container">
 
           <div class="section-heading">
@@ -952,13 +1010,17 @@ function renderCommands() {
           </div>
 
         </div>
+
       </section>
     `;
 
     let filter = 'all';
 
     const search = document.getElementById('command-search');
-    const cards = [...document.querySelectorAll('.command-card')];
+
+    const cards = [
+        ...document.querySelectorAll('.command-card')
+    ];
 
     function apply() {
 
@@ -1015,8 +1077,10 @@ function renderCommands() {
                 button.classList.add('copied');
 
                 setTimeout(() => {
+
                     button.textContent = 'Copy';
                     button.classList.remove('copied');
+
                 }, 1400);
 
             } catch {
@@ -1076,7 +1140,9 @@ async function applySettings() {
 
     });
 
-    document.querySelectorAll('[data-discord-link]').forEach(link => {
+    const discordLinks = document.querySelectorAll('[data-discord-link]');
+
+    discordLinks.forEach(link => {
 
         link.href = safeExternalUrl(
             settings.discord_url,
@@ -1147,6 +1213,7 @@ boot().catch(error => {
     console.error('Website initialization failed:', error);
 
     if (app) {
+
         app.innerHTML = `
           <section class="page-content">
             <div class="container">
@@ -1156,6 +1223,7 @@ boot().catch(error => {
             </div>
           </section>
         `;
+
     }
 
 });
