@@ -51,44 +51,35 @@ function discordIcon() {
     </svg>`;
 }
 
-
 /* NAVIGATION */
 
 function renderHeader() {
 
+    // Only these pages remain inside the About dropdown.
+    // News, Changelog, FAQ, Server Info, Server Status
+    // and About 4b4u have been removed.
+
     const aboutLinks = [
-        ['About 4b4u', '/#about'],
-        ['Server Info', '/info/'],
-        ['News', '/news/'],
-        ['Changelog', '/changelog/'],
-        ['FAQ', '/faq/'],
         ['Gallery', '/gallery/'],
         ['Staff', '/staff/'],
         ['Events', '/events/'],
         ['History', '/history/'],
-        ['Server Status', '/status/'],
         ['World Map', '/map/'],
-        ['Spawn Info', '/spawn/'],
+        ['Spawn', '/spawn/'],
         ['Discord Feed', '/discord/']
     ];
 
     const aboutPages = new Set([
-        'info',
-        'news',
-        'changelog',
-        'faq',
         'gallery',
         'staff',
         'events',
         'history',
-        'status',
         'map',
         'spawn',
         'discord'
     ]);
 
     const aboutActive = aboutPages.has(PAGE);
-    const statsActive = PAGE === 'players' || PAGE === 'status';
 
     header.innerHTML = `
       <div class="topbar">
@@ -100,7 +91,7 @@ function renderHeader() {
 
           <div class="nav-links">
 
-            <!-- 1. DISCORD INVITE -->
+            <!-- DISCORD INVITE -->
 
             <a
                 class="discord-btn"
@@ -111,44 +102,40 @@ function renderHeader() {
                 ${discordIcon()} Discord Invite
             </a>
 
-            <!-- 2. ABOUT DROPDOWN -->
+            <!-- ABOUT DROPDOWN -->
 
-            <details class="nav-more">
+            <details class="nav-more" ${aboutActive ? 'data-active="true"' : ''}>
 
               <summary class="${aboutActive ? 'active' : ''}">
                 About
               </summary>
 
               <div class="nav-dropdown">
-                ${aboutLinks.map(([label, href]) => {
-                    const isActive = href === '/#about'
-                        ? PAGE === 'home'
-                        : href === `/${PAGE}/`;
 
-                    return `
-                      <a
-                        href="${href}"
-                        ${isActive ? 'class="active" aria-current="page"' : ''}
-                      >
-                        ${label}
-                      </a>
-                    `;
-                }).join('')}
+                ${aboutLinks.map(([label, href]) => `
+                  <a
+                    href="${href}"
+                    ${href === `/${PAGE}/` ? 'class="active" aria-current="page"' : ''}
+                  >
+                    ${label}
+                  </a>
+                `).join('')}
+
               </div>
 
             </details>
 
-            <!-- 3. STATS -->
+            <!-- STATS -->
 
             <a
                 href="/players/"
-                class="${statsActive ? 'active' : ''}"
-                ${statsActive ? 'aria-current="page"' : ''}
+                class="${PAGE === 'players' ? 'active' : ''}"
+                ${PAGE === 'players' ? 'aria-current="page"' : ''}
             >
                 Stats
             </a>
 
-            <!-- 4. COMMANDS -->
+            <!-- COMMANDS -->
 
             <a
                 href="/commands/"
@@ -158,7 +145,7 @@ function renderHeader() {
                 Commands
             </a>
 
-            <!-- 5. PLAY NOW -->
+            <!-- PLAY NOW -->
 
             <a href="/#join" class="nav-cta">
                 Play Now ↗
@@ -169,29 +156,22 @@ function renderHeader() {
       </div>
     `;
 
-    // Close the About menu when clicking outside or pressing Escape.
-
     const aboutMenu = header.querySelector('.nav-more');
 
-    if (aboutMenu) {
+    document.addEventListener('click', event => {
+        if (aboutMenu && !aboutMenu.contains(event.target)) {
+            aboutMenu.removeAttribute('open');
+        }
+    });
 
-        document.addEventListener('click', event => {
-            if (!aboutMenu.contains(event.target)) {
-                aboutMenu.removeAttribute('open');
-            }
-        });
-
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape') {
-                aboutMenu.removeAttribute('open');
-            }
-        });
-
-    }
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && aboutMenu) {
+            aboutMenu.removeAttribute('open');
+        }
+    });
 }
 
-
-/* FOOTER WITHOUT WEBSITE DIRECTORY */
+/* FOOTER - NO WEBSITE DIRECTORY */
 
 function renderFooter() {
 
@@ -221,7 +201,6 @@ function renderFooter() {
     `;
 }
 
-
 /* SUPABASE SETTINGS */
 
 async function loadSettings() {
@@ -238,19 +217,11 @@ async function loadSettings() {
     }
 
     for (const row of data || []) {
-
-        if (
-            Object.hasOwn(defaults, row.key) &&
-            typeof row.value === 'string'
-        ) {
+        if (Object.hasOwn(defaults, row.key) && typeof row.value === 'string') {
             settings[row.key] = row.value;
         }
-
     }
 }
-
-
-/* CONTENT */
 
 async function getContent(kind, limit = 100) {
 
@@ -278,13 +249,11 @@ function formatDate(value) {
 
     const date = new Date(value);
 
-    return Number.isNaN(date.getTime())
-        ? ''
-        : date.toLocaleDateString('en-GB', {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric'
-        });
+    return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+    });
 }
 
 function contentCard(item, extraClass = '') {
@@ -324,7 +293,6 @@ function pageHero(kicker, title, description) {
       </section>
     `;
 }
-
 
 /* HOMEPAGE */
 
@@ -389,9 +357,7 @@ function renderHome() {
 
           <aside class="connect-card" id="join">
 
-            <h2 class="connect-heading">
-              Connect to 4b4u
-            </h2>
+            <h2 class="connect-heading">Connect to 4b4u</h2>
 
             <div class="connect-method">
 
@@ -523,9 +489,9 @@ function renderHome() {
 
       </section>
 
-      <!-- ABOUT -->
+      <!-- ABOUT SECTION -->
 
-      <section class="section" id="about">
+      <section class="section">
 
         <div class="container">
 
@@ -557,7 +523,6 @@ function renderHome() {
     loadHomeNews();
 }
 
-
 /* COPY ICON */
 
 function copyIcon() {
@@ -575,7 +540,6 @@ function copyIcon() {
       </svg>
     `;
 }
-
 
 /* COPY IP BUTTONS */
 
@@ -629,9 +593,6 @@ function bindCopyButtons() {
 
 }
 
-
-/* HOMEPAGE NEWS */
-
 async function loadHomeNews() {
 
     const target = document.getElementById('home-news');
@@ -644,7 +605,6 @@ async function loadHomeNews() {
         ? items.map(item => contentCard(item)).join('')
         : noContent('No announcements have been published yet.');
 }
-
 
 /* CONTENT PAGE DEFINITIONS */
 
@@ -693,9 +653,6 @@ const pageDefinitions = {
     ]
 
 };
-
-
-/* DYNAMIC CONTENT PAGES */
 
 async function renderContentPage(kind) {
 
@@ -754,7 +711,6 @@ async function renderContentPage(kind) {
 
     }
 }
-
 
 /* GALLERY */
 
@@ -831,7 +787,6 @@ async function renderGallery() {
     target.innerHTML = `<div class="gallery-grid">${cards}</div>`;
 }
 
-
 /* FUTURE SERVER INTEGRATIONS */
 
 function renderComingSoon(kind) {
@@ -904,7 +859,6 @@ function renderComingSoon(kind) {
       </section>
     `;
 }
-
 
 /* COMMANDS */
 
@@ -990,7 +944,7 @@ function renderCommands() {
           </div>
 
           <div class="content-grid" id="command-list">
-            ${commands.map((item, index) => commandCard(item, index)).join('')}
+            ${commands.map(item => commandCard(item)).join('')}
           </div>
 
           <div class="empty-state" id="command-empty" hidden>
@@ -1061,10 +1015,8 @@ function renderCommands() {
                 button.classList.add('copied');
 
                 setTimeout(() => {
-
                     button.textContent = 'Copy';
                     button.classList.remove('copied');
-
                 }, 1400);
 
             } catch {
@@ -1079,7 +1031,7 @@ function renderCommands() {
 
 }
 
-function commandCard(item, index) {
+function commandCard(item) {
 
     return `
       <article class="command-card" data-category="${escapeHTML(item.category)}">
@@ -1103,12 +1055,12 @@ function commandCard(item, index) {
         </div>
 
         <h3>${escapeHTML(item.title)}</h3>
+
         <p>${escapeHTML(item.description)}</p>
 
       </article>
     `;
 }
-
 
 /* APPLY SETTINGS */
 
@@ -1124,14 +1076,16 @@ async function applySettings() {
 
     });
 
-    const discordLinks = document.querySelectorAll('[data-discord-link]');
+    document.querySelectorAll('[data-discord-link]').forEach(link => {
 
-    discordLinks.forEach(link => {
-        link.href = safeExternalUrl(settings.discord_url, defaults.discord_url);
+        link.href = safeExternalUrl(
+            settings.discord_url,
+            defaults.discord_url
+        );
+
     });
 
 }
-
 
 /* INITIALIZE WEBSITE */
 
@@ -1156,7 +1110,9 @@ async function boot() {
 
         renderCommands();
 
-    } else if (['status', 'players', 'map', 'spawn', 'discord'].includes(PAGE)) {
+    } else if (
+        ['status', 'players', 'map', 'spawn', 'discord'].includes(PAGE)
+    ) {
 
         renderComingSoon(PAGE);
 
