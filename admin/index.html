@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Dashboard — 4b4u</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/admin.css">
+</head>
+<body class="admin-body">
+<header class="admin-topbar">
+    <a href="/" class="logo"><span class="logo-blue">4b</span><span class="logo-white">4u</span><span class="admin-brand-label"> / ADMIN</span></a>
+    <a href="/" class="admin-back">← Back to website</a>
+</header>
+<main class="admin-wrap">
+    <section class="admin-login" id="login-panel">
+        <div class="kicker">Restricted Area</div>
+        <h1>Admin <span>Login.</span></h1>
+        <p class="admin-intro">Sign in with an administrator account created by the website owner.</p>
+        <form id="login-form" class="admin-form">
+            <label for="login-email">Email address</label>
+            <input id="login-email" type="email" autocomplete="username" required placeholder="admin@example.com">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" autocomplete="current-password" required placeholder="Your password">
+            <button class="admin-primary" type="submit">Sign in</button>
+        </form>
+        <p class="admin-message" id="login-message" role="status" aria-live="polite"></p>
+        <p class="admin-small">There is no public registration page. Only accounts explicitly granted administrator access can enter this dashboard.</p>
+    </section>
+
+    <section id="dashboard-panel" hidden>
+        <div class="dashboard-heading">
+            <div>
+                <div class="kicker">Website Management</div>
+                <h1>4b4u <span>Dashboard.</span></h1>
+                <p class="admin-intro">Manage public website content. Minecraft server integrations are not connected yet.</p>
+            </div>
+            <button id="logout-button" class="admin-secondary" type="button">Sign out</button>
+        </div>
+
+        <div class="admin-account-card">
+            <div>
+                <strong id="account-email">Admin account</strong>
+                <p>Signed in securely</p>
+            </div>
+            <form id="username-form" class="username-form">
+                <label for="admin-username">Display username</label>
+                <div class="inline-form">
+                    <input id="admin-username" maxlength="32" required placeholder="Your admin name">
+                    <button class="admin-secondary" type="submit">Save name</button>
+                </div>
+            </form>
+        </div>
+
+        <nav class="admin-tabs" aria-label="Dashboard sections">
+            <button class="admin-tab active" data-panel="content" type="button">Content</button>
+            <button class="admin-tab" data-panel="gallery" type="button">Gallery</button>
+            <button class="admin-tab" data-panel="settings" type="button">Website Settings</button>
+        </nav>
+
+        <p class="admin-message global-message" id="dashboard-message" role="status" aria-live="polite"></p>
+
+        <section class="admin-section" id="panel-content">
+            <div class="admin-panel-heading">
+                <div><h2>Content Manager</h2><p>Publish news, changelog entries, FAQs, staff profiles, events, information and history.</p></div>
+            </div>
+            <div class="admin-two-col">
+                <form id="content-form" class="admin-card admin-form">
+                    <h3 id="content-form-heading">Create content</h3>
+                    <input type="hidden" id="content-id">
+                    <label for="content-kind">Content type</label>
+                    <select id="content-kind" required>
+                        <option value="news">News</option>
+                        <option value="changelog">Changelog</option>
+                        <option value="faq">FAQ</option>
+                        <option value="staff">Staff</option>
+                        <option value="events">Events</option>
+                        <option value="info">Server Information</option>
+                        <option value="history">History / Timeline</option>
+                    </select>
+                    <label for="content-title">Title / Question / Name</label>
+                    <input id="content-title" maxlength="140" required placeholder="Enter a title">
+                    <label for="content-category">Category / Role / Version (optional)</label>
+                    <input id="content-category" maxlength="80" placeholder="e.g. Announcement, Admin, v1.0">
+                    <label for="content-body">Description / Answer</label>
+                    <textarea id="content-body" rows="7" maxlength="10000" placeholder="Write the content here..."></textarea>
+                    <label class="check-row"><input id="content-published" type="checkbox" checked> Publish this entry</label>
+                    <div class="form-actions">
+                        <button class="admin-primary" type="submit">Save entry</button>
+                        <button class="admin-secondary" id="content-reset" type="button">Clear</button>
+                    </div>
+                </form>
+                <div class="admin-card">
+                    <div class="list-heading">
+                        <div><h3>Existing entries</h3><p>Choose an entry to edit or delete it.</p></div>
+                        <button class="admin-secondary" id="refresh-content" type="button">Refresh</button>
+                    </div>
+                    <div id="content-list" class="admin-list"><p class="admin-small">Loading entries…</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-section" id="panel-gallery" hidden>
+            <div class="admin-panel-heading"><div><h2>Gallery Manager</h2><p>Upload public screenshots and remove existing images.</p></div></div>
+            <div class="admin-two-col">
+                <form id="gallery-form" class="admin-card admin-form">
+                    <h3>Upload screenshot</h3>
+                    <label for="gallery-file">Image file</label>
+                    <input id="gallery-file" type="file" accept="image/jpeg,image/png,image/webp" required>
+                    <p class="admin-small">JPG, PNG or WebP. Maximum file size: 5 MB.</p>
+                    <label for="gallery-caption">Caption (optional)</label>
+                    <input id="gallery-caption" maxlength="160" placeholder="Describe the screenshot">
+                    <button class="admin-primary" type="submit">Upload image</button>
+                </form>
+                <div class="admin-card">
+                    <div class="list-heading"><div><h3>Published images</h3><p>Edit captions or delete images.</p></div><button class="admin-secondary" id="refresh-gallery" type="button">Refresh</button></div>
+                    <div id="admin-gallery-list" class="admin-gallery-list"><p class="admin-small">Loading images…</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-section" id="panel-settings" hidden>
+            <div class="admin-panel-heading"><div><h2>Website Settings</h2><p>Update public website details without editing HTML files.</p></div></div>
+            <form id="settings-form" class="admin-card admin-form settings-form">
+                <label for="setting-tagline">Tagline</label>
+                <input id="setting-tagline" maxlength="120" required>
+                <label for="setting-description">Homepage description</label>
+                <textarea id="setting-description" rows="3" maxlength="500" required></textarea>
+                <label for="setting-eagler">Eaglercraft server address</label>
+                <input id="setting-eagler" maxlength="180" required>
+                <label for="setting-java">Java server address</label>
+                <input id="setting-java" maxlength="180" required>
+                <label for="setting-discord">Discord invite URL</label>
+                <input id="setting-discord" type="url" maxlength="250" required>
+                <button class="admin-primary" type="submit">Save website settings</button>
+            </form>
+        </section>
+
+        <div class="admin-security-note">
+            <strong>Security:</strong> The browser only uses the Supabase publishable key. Database permissions are enforced by Row Level Security. Never add a service-role or secret key to this website.
+        </div>
+    </section>
+</main>
+<script type="module" src="../assets/admin.js"></script>
+</body>
+</html>
