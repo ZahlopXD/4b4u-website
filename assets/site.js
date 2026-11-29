@@ -64,7 +64,6 @@ function renderHeader() {
         ['History', '/history/'],
         ['World Map', '/map/'],
         ['Spawn', '/spawn/'],
-        ['Discord Feed', '/discord/']
     ];
 
     const aboutPages = [
